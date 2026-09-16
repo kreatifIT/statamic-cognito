@@ -1,0 +1,52 @@
+{
+    "name": "kreatif/statamic-cognito",
+    "description": "Kreatif SSO: Control-Panel-Login über AWS Cognito (Socialite) für Statamic 6",
+    "type": "statamic-addon",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kreatif Team",
+            "email": "info@kreatif.it",
+            "role": "Developer"
+        }
+    ],
+    "homepage": "https://github.com/kreatifIT/statamic-cognito",
+    "keywords": [
+        "kreatif",
+        "statamic",
+        "statamic-addon",
+        "cognito",
+        "sso",
+        "oauth",
+        "socialite"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Kreatif\\StatamicCognito\\": "src"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "statamic/cms": "^6.0",
+        "laravel/socialite": "^5.27",
+        "socialiteproviders/cognito": "^4.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "pixelfear/composer-dist-plugin": true
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Kreatif Cognito SSO",
+            "description": "CP-Login über AWS Cognito"
+        },
+        "laravel": {
+            "providers": [
+                "Kreatif\\StatamicCognito\\ServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
