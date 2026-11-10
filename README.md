@@ -13,6 +13,10 @@ im `AppServiceProvider`.
   übrige `cognito:groups` als Rollen (nur wenn die Rolle im Projekt existiert),
   CP-Sprache aus `custom:Language`
 - optional: E-Mail-Domain-Whitelist (`COGNITO_ALLOWED_DOMAINS=kreatif.it`)
+- bindet beim File-Repository eine eigene User-Klasse (`FileUser`), die statt `null` ein leeres
+  Passwort liefert – sonst bricht Laravel 12 bei Cognito-Konten mit nicht passendem
+  „Angemeldet bleiben"-Cookie auf jeder Seite mit 500 ab. Bindet das Projekt
+  `Statamic\Contracts\Auth\User` selbst, bleibt dessen Klasse.
 
 ## Installation im Projekt
 
@@ -53,3 +57,18 @@ Config veröffentlichen (optional): `php artisan vendor:publish --tag=statamic-c
 
 E-Mail/Passwort-Login bleibt parallel aktiv (`email_login_enabled`), damit Kunden-Redakteure ohne
 Cognito arbeiten können.
+
+## Update
+
+Beim Update auf 1.0.1 (oder höher von 1.0.0 aus) `php please stache:clear` ausführen: Die User-Klasse
+wechselt, Benutzer im Stache haben sonst die alte Klasse.
+
+## Tests
+
+```bash
+composer install
+composer test
+```
+
+Den Remember-Cookie-Fehler reproduziert nur Laravel 12:
+`composer update -W --with orchestra/testbench:^10.0`.

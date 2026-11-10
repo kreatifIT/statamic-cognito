@@ -6,12 +6,34 @@ use Illuminate\Support\Facades\Event;
 use SocialiteProviders\Cognito\Provider as CognitoProvider;
 use SocialiteProviders\Manager\OAuth2\User as SocialiteUser;
 use SocialiteProviders\Manager\SocialiteWasCalled;
+use Statamic\Contracts\Auth\User as UserContract;
 use Statamic\Facades\OAuth;
 use Statamic\Facades\User;
 use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
+    public function register()
+    {
+        parent::register();
+
+        $this->registerUserClass();
+    }
+
+    /**
+     * Eigene File-User-Klasse ohne null-Passwort (siehe FileUser). Statamic bindet seine Klasse
+     * erst beim ersten Zugriff auf das User-Repository und nur, wenn noch nichts gebunden ist –
+     * eine Bindung im Projekt (AppServiceProvider, registriert nach den Paketen) gewinnt weiterhin.
+     */
+    protected function registerUserClass(): void
+    {
+        if (config('statamic.users.repository') !== 'file' || $this->app->bound(UserContract::class)) {
+            return;
+        }
+
+        $this->app->bind(UserContract::class, FileUser::class);
+    }
+
     public function bootAddon(): void
     {
         $this->bootServiceConfig();

@@ -25,6 +25,11 @@
             "Kreatif\\StatamicCognito\\": "src"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Kreatif\\StatamicCognito\\Tests\\": "tests"
+        }
+    },
     "require": {
         "php": "^8.3",
         "statamic/cms": "^6.0",
@@ -48,5 +53,12 @@
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "require-dev": {
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
 }
