@@ -32,6 +32,11 @@ class ServiceProvider extends AddonServiceProvider
         }
 
         $this->app->bind(UserContract::class, FileUser::class);
+
+        // Der Stache cacht Benutzer serialisiert. Laravel 13 entpackt nur Klassen aus
+        // cache.serializable_classes – sonst wird jeder Benutzer zu __PHP_Incomplete_Class und der
+        // CP-Login scheitert. Ohne Einschränkung (null/true) tut Statamics Methode nichts.
+        $this->registerSerializableClasses([FileUser::class]);
     }
 
     public function bootAddon(): void

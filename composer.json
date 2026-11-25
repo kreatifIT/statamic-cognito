@@ -32,7 +32,7 @@
     },
     "require": {
         "php": "^8.3",
-        "statamic/cms": "^6.0",
+        "statamic/cms": "^6.10",
         "laravel/socialite": "^5.27",
         "socialiteproviders/cognito": "^4.1"
     },

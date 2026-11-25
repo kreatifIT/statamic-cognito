@@ -10,6 +10,21 @@ Bei jeder Änderung hier eine Zeile ergänzen, **bevor** der Tag gesetzt wird.
 
 ## [Unveröffentlicht]
 
+## [1.0.2] — 2026-11-25
+
+### Behoben
+
+- CP-Login scheiterte unter Laravel 13 mit „The script tried to call a method on an incomplete object …
+  `Kreatif\StatamicCognito\FileUser`“: Der Stache cacht Benutzer serialisiert, und Laravel 13 entpackt nur
+  Klassen aus `cache.serializable_classes` (Skeleton: `false`). Das Addon meldet `FileUser` jetzt über
+  `registerSerializableClasses()` an; ist `cache.serializable_classes` `null` oder `true`, ändert sich nichts.
+- Voraussetzung jetzt Statamic ^6.10 (seitdem gibt es `registerSerializableClasses()`); ältere Statamic-6-
+  Stände schränken das Entpacken nicht ein und bleiben auf 1.0.1.
+
+**Nach dem Update:** Projekte, die `FileUser` selbst in `cache.serializable_classes` eingetragen haben
+(investa: `AppServiceProvider::register()`), können den Eintrag entfernen. Den Cache muss niemand leeren: Die
+gecachten Benutzer sind unverändert und lassen sich nach dem Update wieder entpacken.
+
 ## [1.0.1] — 2026-11-10
 
 ### Behoben
