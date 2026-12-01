@@ -5,7 +5,8 @@
 | Kreatif Cognito SSO
 |--------------------------------------------------------------------------
 | Alles env-gesteuert. Aktiv, sobald STATAMIC_OAUTH_ENABLED=true und
-| COGNITO_HOST / COGNITO_CLIENT_ID / COGNITO_CLIENT_SECRET gesetzt sind.
+| COGNITO_CLIENT_ID / COGNITO_CLIENT_SECRET gesetzt sind. COGNITO_HOST ist
+| optional: ohne (oder mit leerem) Eintrag gilt der Kreatif-User-Pool.
 | Das Addon trägt den Provider selbst in statamic.oauth.providers ein und
 | füllt services.cognito – im Projekt ist keine weitere Config nötig.
 */
@@ -17,7 +18,8 @@ return [
 
     // Socialite-Provider-Config (landet in services.cognito, Projektwerte gewinnen)
     'service' => [
-        'host' => env('COGNITO_HOST'),
+        // Kreatif-User-Pool als Standard; ein gesetztes COGNITO_HOST gewinnt, ein leeres nicht
+        'host' => env('COGNITO_HOST') ?: 'https://eu-central-13cvql8tfc.auth.eu-central-1.amazoncognito.com',
         'client_id' => env('COGNITO_CLIENT_ID'),
         'client_secret' => env('COGNITO_CLIENT_SECRET'),
         // aws.cognito.signin.user.admin liefert die cognito:groups im Access-Token

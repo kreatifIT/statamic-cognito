@@ -10,6 +10,17 @@ Bei jeder Änderung hier eine Zeile ergänzen, **bevor** der Tag gesetzt wird.
 
 ## [Unveröffentlicht]
 
+## [1.1.0] — 2026-12-01
+
+### Neu
+
+- `COGNITO_HOST` hat einen Standard: den Kreatif-User-Pool
+  `https://eu-central-13cvql8tfc.auth.eu-central-1.amazoncognito.com`. Projekte müssen den Host nicht mehr in
+  der `.env` setzen. Ein gesetzter Wert hat weiter Vorrang, ein leerer Eintrag (`COGNITO_HOST=`) fällt auf den
+  Standard zurück.
+
+**Nach dem Update:** nichts zu tun. `COGNITO_HOST` kann aus der `.env` raus, wenn es auf den Kreatif-Pool zeigt.
+
 ## [1.0.2] — 2026-11-25
 
 ### Behoben

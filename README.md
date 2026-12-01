@@ -33,14 +33,18 @@ composer update kreatif/statamic-cognito
 
 ```
 STATAMIC_OAUTH_ENABLED=true
-COGNITO_HOST=https://<pool-domain>.auth.eu-central-1.amazoncognito.com
 COGNITO_CLIENT_ID=
 COGNITO_CLIENT_SECRET=
 # optional
+#COGNITO_HOST=https://<pool-domain>.auth.eu-central-1.amazoncognito.com
 #COGNITO_CALLBACK_URL="${APP_URL}/oauth/cognito/callback"
 #COGNITO_ALLOWED_DOMAINS=kreatif.it
 #COGNITO_LABEL=Kreatif-Account
 ```
+
+`COGNITO_HOST` muss nicht gesetzt werden: Standard ist der Kreatif-User-Pool
+`https://eu-central-13cvql8tfc.auth.eu-central-1.amazoncognito.com`. Ein gesetzter Wert in der `.env`
+hat Vorrang, ein leerer Eintrag (`COGNITO_HOST=`) gilt als nicht gesetzt.
 
 Im Cognito App-Client muss die Callback-URL `https://<domain>/oauth/cognito/callback` je Umgebung
 (lokal, Staging, Production) eingetragen sein. `config/statamic/oauth.php` braucht **keinen** Eintrag
