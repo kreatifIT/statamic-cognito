@@ -11,7 +11,8 @@ im `AppServiceProvider`.
 - trägt `cognito` als Provider in `statamic.oauth.providers` ein (Label „Kreatif-Account")
 - mappt den Cognito-User auf den Statamic-User: Name, `super` aus der Gruppe `super`,
   übrige `cognito:groups` als Rollen (nur wenn die Rolle im Projekt existiert),
-  CP-Sprache aus `custom:Language`
+  CP-Sprache aus `custom:Language`. Geht mit Benutzern als Dateien und in der Datenbank
+  (`statamic.users.repository = eloquent`, Rollen dort in `role_user`)
 - optional: E-Mail-Domain-Whitelist (`COGNITO_ALLOWED_DOMAINS=kreatif.it`)
 - bindet beim File-Repository eine eigene User-Klasse (`FileUser`), die statt `null` ein leeres
   Passwort liefert – sonst bricht Laravel 12 bei Cognito-Konten mit nicht passendem

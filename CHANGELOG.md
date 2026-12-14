@@ -10,6 +10,19 @@ Bei jeder Änderung hier eine Zeile ergänzen, **bevor** der Tag gesetzt wird.
 
 ## [Unveröffentlicht]
 
+Geplant als Patch **1.1.1**.
+
+### Behoben
+
+- CP-Login mit Benutzern in der Datenbank (`statamic.users.repository = eloquent`): Das Addon gab die
+  Cognito-Gruppen als Benutzerdaten `roles` weiter, und Statamic schreibt dort jeden Datenschlüssel als Spalte.
+  Wiederkehrende Benutzer scheiterten mit `SQLSTATE[42S22] Unknown column 'roles'`, neue Benutzer wurden ohne
+  Rollen angelegt. Die Rollen laufen jetzt über `explicitRoles()` und landen in `role_user`. Bei Benutzern als
+  Dateien ändert sich nichts: Die Rollen stehen wie bisher unter `roles` in der YAML-Datei.
+
+**Nach dem Update:** nichts zu tun. Projekte mit eigenen Login-Callbacks für Datenbank-Benutzer (web-cms:
+`App\Auth\CognitoEloquentUsers`) können sie entfernen.
+
 ## [1.1.0] — 2026-12-01
 
 ### Neu

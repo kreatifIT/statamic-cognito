@@ -2,6 +2,7 @@
 
 namespace Kreatif\StatamicCognito;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Event;
 use SocialiteProviders\Cognito\Provider as CognitoProvider;
 use SocialiteProviders\Manager\OAuth2\User as SocialiteUser;
@@ -13,6 +14,9 @@ use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
+    /** Beim Eloquent-Repository keine Spalten, sondern Pivot-Tabellen (role_user, group_user): nie als Benutzerdaten setzen. */
+    protected const ROLE_KEYS = ['roles', 'groups'];
+
     public function register()
     {
         parent::register();
@@ -88,25 +92,38 @@ class ServiceProvider extends AddonServiceProvider
             return;
         }
 
-        // Bestehender User: Daten + Preferences aktualisieren
+        // Bestehender User: Rollen + Preferences hier setzen, die übrigen Daten setzt und speichert Statamic
         $provider->withUserData(function (SocialiteUser $socialite, $user) {
             $mapped = CognitoUser::map($socialite);
-            if ($user && $mapped['preferences']) {
-                $user->preferences($mapped['preferences']);
+            if ($user) {
+                $this->applyRolesAndPreferences($user, $mapped);
             }
 
-            return $mapped['data'];
+            return Arr::except($mapped['data'], self::ROLE_KEYS);
         });
 
         // Neuer User
         $provider->withUser(function (SocialiteUser $socialite) {
             $mapped = CognitoUser::map($socialite);
-            $user = User::make()->email($socialite->getEmail())->data($mapped['data']);
-            if ($mapped['preferences']) {
-                $user->preferences($mapped['preferences']);
-            }
+            $user = User::make()->email($socialite->getEmail())->data(Arr::except($mapped['data'], self::ROLE_KEYS));
 
-            return $user;
+            return $this->applyRolesAndPreferences($user, $mapped);
         });
+    }
+
+    /**
+     * Rollen nie als Benutzerdaten setzen: Beim Eloquent-Repository wird jeder Datenschlüssel zur Spalte
+     * („Unknown column 'roles'“), die Rollen liegen dort in role_user. explicitRoles() speichert sie je nach
+     * Repository richtig – beim File-User als Datenschlüssel 'roles' wie bisher.
+     */
+    protected function applyRolesAndPreferences(UserContract $user, array $mapped): UserContract
+    {
+        $user->explicitRoles($mapped['data']['roles'] ?? []);
+
+        if ($mapped['preferences']) {
+            $user->preferences($mapped['preferences']);
+        }
+
+        return $user;
     }
 }
